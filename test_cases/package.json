@@ -1,0 +1,25 @@
+{
+  "name": "ecolink-ai-test-cases",
+  "version": "1.0.0",
+  "description": "Requirement-driven Functional, API, and Selenium E2E Test Suite for EcoLink AI",
+  "scripts": {
+    "test": "jest --runInBand",
+    "test:functional": "jest functional --runInBand",
+    "test:selenium": "jest selenium --runInBand",
+    "test:report": "node runAllTests.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chromedriver": "^131.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0",
+    "selenium-webdriver": "^4.27.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

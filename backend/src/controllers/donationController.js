@@ -5,10 +5,12 @@ const { AppError } = require('../utils/errors');
 
 const createDonationSchema = z.object({
   food_type: z.string(),
-  quantity: z.coerce.number().int(),
-  expiry_time: z.string().refine((val) => !Number.isNaN(Date.parse(val)), {
-    message: 'Invalid expiry_time datetime',
-  }),
+  quantity: z.coerce.number().int().positive(),
+  expiry_time: z
+    .string()
+    .refine((val) => !Number.isNaN(Date.parse(val)) && Date.parse(val) > Date.now(), {
+      message: 'expiry_time must be a valid future datetime',
+    }),
   pickup_location: z.string(),
 });
 

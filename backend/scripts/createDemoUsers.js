@@ -1,10 +1,12 @@
 const bcrypt = require('bcryptjs');
 const { pool } = require('../src/config/db');
+const { ensureTablesExist } = require('../src/config/initDb');
 const userRepo = require('../src/repositories/userRepo');
 const ngoProfileRepo = require('../src/repositories/ngoProfileRepo');
 
 async function createDemoUsers() {
   try {
+    await ensureTablesExist();
     const demoUsersData = [
       {
         name: 'Demo Restaurant',

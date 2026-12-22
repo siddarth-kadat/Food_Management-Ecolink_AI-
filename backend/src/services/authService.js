@@ -23,7 +23,8 @@ async function verifyPassword(plainPassword, hashedPassword) {
 }
 
 async function authenticateUser(email, password) {
-  const user = await getUserByEmail(email);
+  const normalizedEmail = email.trim().toLowerCase();
+  const user = await getUserByEmail(normalizedEmail);
   if (!user) return null;
   const isValid = await verifyPassword(password, user.password);
   if (!isValid) return null;

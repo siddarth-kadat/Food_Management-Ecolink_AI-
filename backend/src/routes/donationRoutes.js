@@ -1,7 +1,6 @@
 const express = require('express');
 const donationController = require('../controllers/donationController');
 const {
-  getCurrentUserOptional,
   requireRoles,
   ROLE_RESTAURANT,
   ROLE_VOLUNTEER,
@@ -9,7 +8,7 @@ const {
 
 const router = express.Router();
 
-router.post('/donations', getCurrentUserOptional, donationController.addDonation);
+router.post('/donations', requireRoles(ROLE_RESTAURANT), donationController.addDonation);
 router.get(
   '/donations/history',
   requireRoles(ROLE_RESTAURANT, ROLE_VOLUNTEER),
