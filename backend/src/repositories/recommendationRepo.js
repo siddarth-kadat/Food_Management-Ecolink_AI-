@@ -50,6 +50,7 @@ async function findByNgoIdWithDonation(ngoId) {
     FROM recommendations r
     JOIN donations d ON d.donation_id = r.donation_id
     WHERE r.ngo_id = $1
+    ORDER BY d.created_at DESC, r.created_at DESC
   `;
   const res = await query(sql, [ngoId]);
   return res.rows;

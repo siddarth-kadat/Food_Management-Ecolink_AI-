@@ -9,10 +9,13 @@ async function getRecommendation(donation) {
   const aiResult = await generateRecommendation(donation, ngos, volunteers);
   const recommendationsList = aiResult.recommendations || [];
 
+  const savedNgoIds = new Set();
+
   if (recommendationsList.length > 0) {
     for (const rec of recommendationsList) {
       const topNgo = rec._ngo_obj;
       const ngoId = topNgo?.user_id ?? (ngos[0]?.user_id ?? 1);
+      savedNgoIds.add(ngoId);
 
       const explanationText = Array.isArray(rec.recommendation_explanation)
         ? rec.recommendation_explanation.join('; ')
@@ -25,6 +28,20 @@ async function getRecommendation(donation) {
         priority_score: Number(rec.priority_score),
         delivery_risk: String(rec.delivery_risk),
         recommendation_explanation: explanationText,
+      });
+    }
+  }
+
+  for (const ngo of ngos) {
+    if (!savedNgoIds.has(ngo.user_id)) {
+      savedNgoIds.add(ngo.user_id);
+      await recommendationRepo.createRecommendation({
+        donation_id: donation.donation_id,
+        ngo_id: ngo.user_id,
+        confidence_score: 0.65,
+        priority_score: 0.70,
+        delivery_risk: 'Medium',
+        recommendation_explanation: 'Available surplus food donation ready for NGO pickup.',
       });
     }
   }

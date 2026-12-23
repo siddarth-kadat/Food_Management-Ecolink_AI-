@@ -13,7 +13,7 @@ async function createDelivery({ donation_id, volunteer_id = null, pickup_status 
 
 async function findAvailableWithDonation() {
   const sql = `
-    SELECT
+    SELECT DISTINCT ON (del.delivery_id)
       del.*,
       d.restaurant_id,
       d.food_type,
@@ -28,6 +28,7 @@ async function findAvailableWithDonation() {
     LEFT JOIN recommendations r ON r.donation_id = d.donation_id
     LEFT JOIN users u ON u.user_id = r.ngo_id
     WHERE del.volunteer_id IS NULL AND del.delivery_status = $1
+    ORDER BY del.delivery_id DESC, r.recommendation_id ASC
   `;
   const res = await query(sql, ['Pending']);
   return res.rows;
@@ -35,7 +36,7 @@ async function findAvailableWithDonation() {
 
 async function findByVolunteerIdWithDonation(volunteerId) {
   const sql = `
-    SELECT
+    SELECT DISTINCT ON (del.delivery_id)
       del.*,
       d.restaurant_id,
       d.food_type,
@@ -50,6 +51,7 @@ async function findByVolunteerIdWithDonation(volunteerId) {
     LEFT JOIN recommendations r ON r.donation_id = d.donation_id
     LEFT JOIN users u ON u.user_id = r.ngo_id
     WHERE del.volunteer_id = $1
+    ORDER BY del.delivery_id DESC, r.recommendation_id ASC
   `;
   const res = await query(sql, [volunteerId]);
   return res.rows;
@@ -70,7 +72,7 @@ async function findByIdAndVolunteer(deliveryId, volunteerId) {
 
 async function findWithDonationByDeliveryId(deliveryId) {
   const sql = `
-    SELECT
+    SELECT DISTINCT ON (del.delivery_id)
       del.*,
       d.restaurant_id,
       d.food_type,
@@ -85,6 +87,7 @@ async function findWithDonationByDeliveryId(deliveryId) {
     LEFT JOIN recommendations r ON r.donation_id = d.donation_id
     LEFT JOIN users u ON u.user_id = r.ngo_id
     WHERE del.delivery_id = $1
+    ORDER BY del.delivery_id DESC, r.recommendation_id ASC
     LIMIT 1
   `;
   const res = await query(sql, [deliveryId]);
